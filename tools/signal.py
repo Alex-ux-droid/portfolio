@@ -17,7 +17,7 @@ modal = about[about.index('<div class="modal"'):about.index('<div class="lightbo
 tail = about[about.index('<div class="lightbox"'):].replace('href="./" data-i18n="nav.about"','href="../about/" data-i18n="nav.about"').replace('href="index.html" data-i18n="nav.about"','href="../about/" data-i18n="nav.about"')
 tmpl = (ROOT/'tools/post-template.html').read_text(encoding='utf-8')
 def nav_link(p, cls, label):
-    if not p: return f'<a class="{cls} empty"><span>{label}</span><b>—</b></a>'
+    if not p: return f'<span class="{cls} empty"><span>{label}</span><b>—</b></span>'
     return f'<a class="{cls}" href="{p["slug"]}"><span>{label}</span><b>{html.escape(p["title"])}</b></a>'
 import subprocess, os
 for i, p in enumerate(posts):

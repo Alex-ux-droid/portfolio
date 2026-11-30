@@ -2,7 +2,7 @@
    Ключ = data-i18n елемента. Значення може містити HTML. */
 window.I18N = {
   en: {
-    "meta.desc": "I see a system in everything. I take a business that “just happened” and move it into the future: sales, CRM, telephony, AI agents. Four systems that run without me.",
+    "meta.desc": "I see a system in everything. I take a business that “just happened” and move it into the future: sales, CRM, telephony, AI agents. Four systems run without me.",
     "skip": "Skip to content",
     "brand": "Oleksandr Bentsa",
     "hdr.cta": "Portfolio",
@@ -224,7 +224,7 @@ window.I18N = {
     "nav.about": "About",
     "meta.title": "Oleksandr Bentsa — I move businesses into the future",
     "about.ptitle": "Oleksandr Bentsa (Олександр Бенца) — who I am and what I do",
-    "about.desc": "Oleksandr Bentsa, also Олександр Бенца: a systems thinker, builder of business systems and AI agents. The path since 2021, four systems in production, principles, contacts.",
+    "about.desc": "Oleksandr Bentsa (Олександр Бенца): systems thinker, builder of business systems and AI agents. The path since 2021, four systems in production, contacts.",
     "about.eyebrow": "About me",
     "about.lead": "A systems thinker, builder of business systems and AI agents. I take a business that “just happened” on notebooks and Excel and move it into the future: sales, CRM, telephony, AI where a team used to be.",
     "about.f1": "the year I started in e-commerce and Shopify", "about.f2": "systems in production that run without me", "about.f3": "lines of code written together with AI by my rules", "about.f4": "in equipment sales in a year from a store nobody had heard of",
@@ -250,7 +250,7 @@ window.I18N = {
     "hero.v1": "The owner sees the numbers from a phone", "hero.v2": "The team works without you", "hero.v3": "Weeks to launch, not years",
     "case.cta.k": "A similar task?", "case.cta.p": "A notebook, Excel, “that's how it is”. Describe it in two sentences, I will look a few steps ahead and tell you honestly what to do about it.",
     "nav.signal": "Signal", "signal.title": "Signal", "signal.note": "thoughts, not news · new once a week", "signal.all": "All articles →",
-    "signal.ptitle": "Signal · Oleksandr Bentsa on systems, AI and business", "signal.desc": "Signal: Oleksandr Bentsa's articles on business systems, AI agents and moving an ordinary business into the future. No filler, with examples from live systems. Articles are in Ukrainian.",
+    "signal.ptitle": "Signal · Oleksandr Bentsa on systems, AI and business", "signal.desc": "Signal: Oleksandr Bentsa's articles on business systems, AI agents and moving an ordinary business into the future. Examples from live systems. In Ukrainian.",
     "signal.eyebrow": "Signal · thoughts, not news", "signal.lead": "What I think about business systems, AI agents and businesses that can be moved into the future. No filler, with examples from live systems. Articles are in Ukrainian and read on a phone in five minutes.", "signal.tg": "New posts in Telegram",
     "ck.title": "Cookies",
     "ck.text": "Only to remember your language and to understand which sections get read. No ads.",

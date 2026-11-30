@@ -29,6 +29,9 @@
 - Хостинг: Cloudflare Workers з Git (гілка `claude/determined-ritchie-6vjlx6`), build command `sh build.sh`, `worker.js` віддає sitemap/txt з типами. GitHub Pages лише редирект. Домен alexbentsa.com.
 - URL без `.html`: Cloudflare (html_handling auto-trailing-slash) віддає `/cases/turbo-terminal`, `/signal/ofis`, і робить 307 з `.html`. Тому всі лінки, canonical, sitemap, JSON-LD, lab.js, i18n без розширення; файли на диску лишаються `.html`. Локальна перевірка: `python3 tools/serve.py` (мапить адреси без розширення на файли).
 - SEO: `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, JSON-LD на всіх сторінках. Нова сторінка → додати в sitemap і llms.txt.
+- Картинки: кожен `<picture>` з srcset 480/800/1200 + оригінал і `sizes`. Нова картинка в кейсі → `python3 tools/respimg.py cases/<page>.html` (сам робить копії через PIL). Аватар у байлайнах `portrait-120`.
+- Шрифт: Onest з Google Fonts + `@font-face "Onest Fallback"` (Arial з size-adjust по вагах) проти CLS. Ширину заголовків задавати в `em`, не в `ch` (ch залежить від шрифту і ламав перенос на обкладинці Турбо). Клас `.brand` = логотип у шапці; іконки інструментів тільки через `.brands .brand`.
+- Аудит живого сайту: середовище «portfolio» (alexbentsa.com дозволений), Lighthouse у scratchpad, `tools/serve.py` локально. Консольна помилка cloudflareinsights у моїх перевірках — це проксі, не сайт. Title ≤ 70 (суфікс «· Олександр Бенца»), description ≤ 160.
 - Git: коміти з `-c user.name="Alex-ux-droid" -c user.email="casperlavkor@gmail.com"`, пуш у `claude/determined-ritchie-6vjlx6`.
 
 ## Сигнал (статті)
