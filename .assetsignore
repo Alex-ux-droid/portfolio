@@ -1,10 +1,10 @@
+.assetsignore
 .git
 .github
-README.md
-wrangler.jsonc
-.assetsignore
-node_modules
-build.sh
-worker.js
 CLAUDE.md
+README.md
+build.sh
+node_modules
 tools
+worker.js
+wrangler.jsonc

@@ -304,7 +304,7 @@ Telegram
 ---
 
 # Кейс: Турбо Термінал
-URL: https://alexbentsa.com/cases/turbo-terminal.html
+URL: https://alexbentsa.com/cases/turbo-terminal
 
 Кейс: Турбо Термінал — система обліку митного терміналу · Олександр Бенца
 До контенту
@@ -376,7 +376,7 @@ Telegram Bot API
 ---
 
 # Кейс: Дільниця 10.6
-URL: https://alexbentsa.com/cases/dilnytsia.html
+URL: https://alexbentsa.com/cases/dilnytsia
 
 Кейс: Дільниця 10.6 — система обліку станції техогляду · Олександр Бенца
 До контенту
@@ -448,7 +448,7 @@ Caddy
 ---
 
 # Кейс: Smirnovich
-URL: https://alexbentsa.com/cases/smirnovich.html
+URL: https://alexbentsa.com/cases/smirnovich
 
 Кейс: Smirnovich — сайт-галерея з продажем картин · Олександр Бенца
 До контенту
@@ -490,7 +490,7 @@ smirnovich.com ↗
 ---
 
 # Кейс: Health Time
-URL: https://alexbentsa.com/cases/health-time.html
+URL: https://alexbentsa.com/cases/health-time
 
 Кейс: Health Time — бізнес-система з нуля за 12 місяців · Олександр Бенца
 До контенту

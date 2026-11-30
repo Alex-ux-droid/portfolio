@@ -18,7 +18,7 @@
 
 ## Сигнал (статті)
 
-Джерело статті: `signal/src/<slug>.html` (тільки тіло, без обгортки) + запис у `signal/posts.json`. Потім `python3 tools/signal.py`: збирає сторінки з `tools/post-template.html`, список `signal/index.html`, `signal/feed.xml`, тизер на головній, записи в `sitemap.xml` і `llms.txt`. Пам'ять проєкту для Claude: `CLAUDE.md`.
+Джерело статті: `signal/src/<slug>.html` (тільки тіло, без обгортки) + запис у `signal/posts.json`. Потім `python3 tools/signal.py`: збирає сторінки з `tools/post-template.html`, список `signal/index`, `signal/feed.xml`, тизер на головній, записи в `sitemap.xml` і `llms.txt`. Пам'ять проєкту для Claude: `CLAUDE.md`.
 
 ## SEO
 
