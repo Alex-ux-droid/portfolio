@@ -31,6 +31,16 @@
     <image:image><image:loc>https://alexbentsa.com/assets/og.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://alexbentsa.com/cases/aqua-vita</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://alexbentsa.com/cases/aqua-vita"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexbentsa.com/cases/aqua-vita?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexbentsa.com/cases/aqua-vita"/>
+    <image:image><image:loc>https://alexbentsa.com/assets/img/aqua-vita/cover.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://alexbentsa.com/cases/turbo-terminal</loc>
     <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>

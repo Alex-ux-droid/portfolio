@@ -169,6 +169,21 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) close(); });
   }
 
+  /* ---------- Відео в кейсах: грає тільки на екрані, джерело підвантажується при наближенні ---------- */
+  document.querySelectorAll('[data-vid]').forEach((box) => {
+    const v = box.querySelector('video');
+    const btn = box.querySelector('.vid-play');
+    if (!v) return;
+    let userPaused = reduce;
+    const sync = () => box.classList.toggle('paused', v.paused);
+    const play = () => { if (!v.src && v.dataset.src) v.src = v.dataset.src; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+    if (btn) btn.addEventListener('click', () => { if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); } });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { if (!userPaused) play(); } else v.pause(); }), { threshold: .35 }).observe(box);
+    } else if (!userPaused) play();
+  });
+
   /* ---------- Hero: сітка-горизонт реагує на курсор ---------- */
   const heroTilt = document.querySelector('[data-hero-tilt]');
   if (heroTilt && finePointer && !reduce) {
