@@ -94,4 +94,6 @@ ${ring('rg')}
   const out = isOg ? path.join(ROOT, 'assets/og.png') : path.join(ROOT, `signal/img/${slug}.png`);
   await p.screenshot({ path: out });
   await b.close();
+  // 256 кольорів: файл удвічі легший, прев'ю в месенджерах вантажиться швидше
+  require('child_process').spawnSync('python3', ['-c', "import sys;from PIL import Image;f=sys.argv[1];Image.open(f).convert('RGB').quantize(colors=256,method=Image.Quantize.MEDIANCUT).save(f,optimize=True)", out]);
 })();
