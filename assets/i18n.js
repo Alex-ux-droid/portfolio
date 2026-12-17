@@ -8,6 +8,7 @@ window.I18N = {
     "hdr.cta": "Portfolio",
     "nav.think": "Manifesto", "nav.work": "How I work", "nav.works": "Work", "nav.case": "Case studies", "nav.now": "Now", "nav.contact": "Contact",
     "hero.eyebrow": "Oleksandr Bentsa · systems, automation, innovation",
+    "hud.status": "Status: in progress",
     "hero.h1": "I move businesses into the future.",
     "hero.lead": "People ask me for ads or a website. I see that the business has no system, and I build one: a sales team, CRM, telephony, an owner dashboard, AI where a team used to be. Science fiction that already runs in the hands of a 60-year-old guard and on the owner's phone.",
     "hero.cta1": "Show me a problem", "hero.cta2": "See the case studies",

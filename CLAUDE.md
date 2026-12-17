@@ -26,14 +26,15 @@
 
 ## Структура сайту
 - Статика без збірки. `index.html`, `about/`, `cases/` (index + 5 кейсів), `lab/` (журнал і архів з `assets/lab.js`, зашиті в HTML), `signal/` (статті), `404.html`.
-- Стилі `assets/styles.css` (токени в :root, палітра синя на графіті, шрифт Onest), логіка `assets/script.js`, переклади `assets/i18n.js`, дані лабораторії `assets/lab.js`.
+- Стилі `assets/styles.css` (токени в :root, тема «капучино/техно» з 17.12.2026, див. нижче), логіка `assets/script.js`, переклади `assets/i18n.js`, дані лабораторії `assets/lab.js`.
 - Хостинг: Cloudflare Workers з Git (гілка `claude/determined-ritchie-6vjlx6`), build command `sh build.sh`, `worker.js` віддає sitemap/txt з типами. GitHub Pages лише редирект. Домен alexbentsa.com.
 - URL без `.html`: Cloudflare (html_handling auto-trailing-slash) віддає `/cases/turbo-terminal`, `/signal/ofis`, і робить 307 з `.html`. Тому всі лінки, canonical, sitemap, JSON-LD, lab.js, i18n без розширення; файли на диску лишаються `.html`. Локальна перевірка: `python3 tools/serve.py` (мапить адреси без розширення на файли).
 - SEO: `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, JSON-LD на всіх сторінках. Нова сторінка → додати в sitemap і llms.txt.
 - Картинки: кожен `<picture>` з srcset 480/800/1200 + оригінал і `sizes`. Нова картинка в кейсі → `python3 tools/respimg.py cases/<page>.html` (сам робить копії через PIL). Аватар у байлайнах `portrait-120`.
 - Відео в кейсах: `assets/video/<кейс>/`, mp4 без звуку (ffmpeg `-an -crf 27 -movflags +faststart`, 720p), постер jpg. Розмітка: `figure.vid > div.vid-box.r169|r916|r1610[data-vid] > img.vid-poster[loading=lazy] + video[muted loop playsinline preload=none data-src] + button.vid-play`; сітки `.vids` (1 широке + 2 вертикальні) і `.vids.vids-2`. Грає тільки на екрані, джерело вантажиться при наближенні (script.js). `/assets/video/*` іде через worker (`run_worker_first`), бо static assets не вміють Range, а Safari без 206 відео не грає.
 - Головний кейс на всю ширину: `a.case-card.cc-feature` + бейдж `.cc-new` (зараз Aqua Vita, на головній і в `cases/index.html`). Новий кейс → картка в обох місцях, запис у «Роботи» на головній (перенумерувати `w-idx`, «24 позиції» в index, cases/index, i18n), ланцюжок «Наступний кейс», архів у `assets/lab.js` + `lab/index.html`, sitemap, llms.txt, llms-full.txt.
-- Шрифт: Onest з Google Fonts + `@font-face "Onest Fallback"` (Arial з size-adjust по вагах) проти CLS. Ширину заголовків задавати в `em`, не в `ch` (ch залежить від шрифту і ламав перенос на обкладинці Турбо). Клас `.brand` = логотип у шапці; іконки інструментів тільки через `.brands .brand`.
+- Дизайн (з 17.12.2026, рішення Олександра): технологічна естетика sci-fi на кшталт «Дюни», але БЕЗ прямої асоціації з фільмом (жодних дюн, сонць, піску, лого, кадрів, їхнього шрифту) і БЕЗ перемикача тем. Одна світла тема в кольорах капучино: фон молочна піна `#EAE0D1`, текст еспресо `#24180F`, акцент кориця `#8A4B22`, `--accent-2` = темна кориця для тексту/посилань, темні смуги `.band` еспресо `#1F150E` зі своїми токенами. Кнопки темні, як моноліт; кути 2–3px; мітки капсом з розрядкою. Колір тільки через токени (`--a-rgb`, `--a2-rgb`, `--a3-rgb`, `--bg-rgb` для rgba), зелений текст через `--ok`. Перший екран головної: `.hud-grid` (сітка + `.hud-scan`), `.hud-ring` (шкала навколо портрета, 140 с на оберт), `.hud-tag`. Фото в hero на ПК прибите до верху (`align-self: start`), бо центрування давало CLS. Шар теми в кінці styles.css.
+- Шрифти: заголовки h1/h2 Unbounded 200–400 (`--display`) + `@font-face "Unbounded Fallback"` з окремими метриками для кирилиці й латиниці (unicode-range); текст Onest з Google Fonts + `@font-face "Onest Fallback"` (Arial з size-adjust по вагах) проти CLS. Ширину заголовків задавати в `em`, не в `ch` (ch залежить від шрифту і ламав перенос на обкладинці Турбо). Клас `.brand` = логотип у шапці; іконки інструментів тільки через `.brands .brand`.
 - Аудит живого сайту: середовище «portfolio» (alexbentsa.com дозволений), Lighthouse у scratchpad, `tools/serve.py` локально. Консольна помилка cloudflareinsights у моїх перевірках — це проксі, не сайт. Title ≤ 70 (суфікс «· Олександр Бенца»), description ≤ 160.
 - Git: коміти з `-c user.name="Alex-ux-droid" -c user.email="casperlavkor@gmail.com"`, пуш у `claude/determined-ritchie-6vjlx6`.
 
@@ -67,6 +68,7 @@
 - Не підтверджено: дозвіл забудовника показувати назву ЖК (назва вже на сайті з 06.11), відгук клієнта. Бракує: скрін дашборда власника (замазаний), приклад КП без цін.
 
 ## Відкрите / чекаю від Олександра
+- Після редизайну ще сині: `assets/og.png`, обкладинки статей `signal/img/*.png` і генератор `tools/cover.js`, обкладинки кейсів (зараз приглушені сепією в CSS). Перемалювати в капучино, коли Олександр скаже.
 - Вебхук n8n або ключ Web3Forms для форми (зараз mailto).
 - Відео систем у роботі для кейсів (3–4 кліпи по 10 с).
 - Цифри від клієнтів для Турбо і Дільниці.
