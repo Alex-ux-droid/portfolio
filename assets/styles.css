@@ -1081,3 +1081,30 @@ body::after {
 .band .brand-mark::after, .site-footer .brand-mark::after { border-top-color: var(--accent-2); border-right-color: var(--accent-2); }
 .brand { gap: 14px; }
 @media (prefers-reduced-motion: reduce) { .brand-mark::after { transition: none; } }
+
+/* ---------- Contact modal: на телефоні вміщається в один екран без гортання ---------- */
+@media (max-width: 760px) {
+  .modal { padding: 12px; }
+  .modal-panel { max-height: calc(100dvh - 24px); }
+  .modal-side { padding: 18px 20px 14px; gap: 6px; }
+  .modal-side h3 { font-size: 1.3rem; padding-right: 44px; }
+  .modal-side p { font-size: 14px; line-height: 1.45; }
+  .modal-form { padding: 14px 20px 18px; gap: 10px; }
+  .modal-form label { gap: 5px; font-size: 12px; }
+  .modal-form input, .modal-form textarea { font-size: 16px; padding: 10px 12px; border-radius: var(--r-sm); }
+  .modal-form textarea { height: 88px; min-height: 72px; }
+  .modal-note { font-size: 11px; line-height: 1.4; }
+  .modal-actions { gap: 8px; flex-wrap: nowrap; }
+  .modal-actions .btn-pill { padding: 4px 4px 4px 20px; }
+  .modal-actions .btn-pill .pill-arrow { width: 36px; height: 36px; }
+  .modal-actions .btn-ghost { padding: 11px 16px; }
+  .modal-status:empty { display: none; }
+  .modal-close { top: 10px; right: 10px; width: 36px; height: 36px; font-size: 20px; }
+}
+@media (max-width: 760px) and (max-height: 620px) {
+  .modal-side { padding: 14px 18px 10px; }
+  .modal-side p { font-size: 13px; }
+  .modal-form { padding: 12px 18px 14px; gap: 8px; }
+  .modal-form input { padding: 8px 12px; }
+  .modal-form textarea { height: 64px; min-height: 56px; padding: 8px 12px; }
+}
