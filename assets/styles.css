@@ -1000,7 +1000,7 @@ body::after {
 .hero-photo { animation: none; }
 .hero-photo::before { display: none; }
 .hero-photo picture { border-color: var(--line-2); box-shadow: 0 50px 100px -50px rgba(40,22,10,.6); }
-.hero-photo img { filter: grayscale(1) sepia(.35) saturate(1.05) contrast(1.06); }
+.hero-photo img { filter: none; }
 .hero-photo::after {
   content: ""; position: absolute; inset: -14px; pointer-events: none; z-index: 3;
   background:
@@ -1055,7 +1055,7 @@ body::after {
 
 /* ---------- Портрет «Про мене» як на головній ---------- */
 .about-photo picture { border-radius: var(--r); border-color: var(--line-2); box-shadow: 0 50px 100px -50px rgba(40,22,10,.6); }
-.about-photo img { filter: grayscale(1) sepia(.35) saturate(1.05) contrast(1.06); }
+.about-photo img { filter: none; }
 
 /* ---------- Іконки, кнопки-підложки на світлому ---------- */
 .brands .brand, .c-icon, .c-ico { background: rgba(36,24,15,.05); }
