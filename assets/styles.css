@@ -1374,3 +1374,12 @@ input:focus, textarea:focus { border-color: var(--accent); outline: none; box-sh
   background: var(--red); box-shadow: 0 0 6px var(--red); transform: none; transition: none;
 }
 .brand:hover .brand-mark::after { transform: none; }
+
+/* На весь екран (20.12.2026): контейнер майже на всю ширину, текст тримає читабельний рядок */
+:root { --wrap: 2400px; --gutter: clamp(20px, 5vw, 128px); }
+.section .wrap > .section-head .num { position: static; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--accent); opacity: 1; }
+.case-intro, .lead, .contact-lead, .cta p, .case-block p, .about-text p { max-width: 72ch; }
+@media (min-width: 1800px) { html { font-size: calc(16px + (100vw - 1800px) * .005); } }
+.kp-gal img { aspect-ratio: 1200 / 628; height: auto; object-fit: cover; object-position: center; }
+@media (min-width: 1800px) { .hero h1 { font-size: clamp(4.5rem, 4.8vw, 8.5rem); } .hero-text { max-width: calc(var(--wrap) * .5); } }
+.kp-gal figure::after { aspect-ratio: 1200 / 628; }
