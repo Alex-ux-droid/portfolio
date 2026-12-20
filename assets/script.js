@@ -252,6 +252,10 @@
     document.querySelectorAll('[data-open-contact]').forEach((b) => b.addEventListener('click', openModal));
     modal.querySelectorAll('[data-close-contact]').forEach((b) => b.addEventListener('click', closeModal));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+  }
+
+
+  document.querySelectorAll('[data-contact-form]').forEach((form) => { const status = form.querySelector('.modal-status'); const tr = (k, uk) => { const d = dict[root.getAttribute('lang')]; return (d && d[k]) || uk; };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(form);
@@ -275,7 +279,7 @@
         status.textContent = tr('cm.mail', 'Відкриваю вашу пошту з готовим листом. Якщо нічого не сталося, напишіть на casperlavkor@gmail.com або в Telegram.');
       }
     });
-  }
+  });
 
   /* ---------- Лабораторія: чат помічника друкує сам ---------- */
   const chatLog = document.querySelector('[data-chat] .chat-log');
@@ -495,7 +499,7 @@
     ['.step', .1], ['.tools', 0], ['.skills li', .05], ['.sub-head', 0],
     ['.works-filter', 0], ['.work', .03], ['.works-note', 0],
     ['.case-intro', 0], ['.case-block', .07],
-    ['.sm-hero', 0], ['.sm-cols > div', .1], ['.sm-grid figure', .08], ['.sm-foot', 0], ['.case-card', .1], ['.next-case', 0],
+    ['.sm-hero', 0], ['.sm-grid figure', .08], ['.sm-foot', 0], ['.case-card', .1], ['.next-case', 0],
     ['.now-list li', .07],
     ['.contact-lead', 0], ['.c-card', .1], ['.contact-social', 0],
     ['.cta', 0], ['.case-cta', 0], ['.post-row', .06], ['.prose h2', 0], ['.prose .pull', 0], ['.prose .key', 0], ['.prose .steps li', .08], ['.prose .note', 0], ['.post-nav', 0], ['.share', 0], ['.lab-card', .12], ['.stream', 0], ['.pipe', .08], ['.pipe-result', 0], ['.journal li', .05], ['.faq', .06], ['.about-cols > *', .12], ['.archive li', .06], ['.tt-story', 0], ['.tt-nums li', .06], ['.tt-how-text p', .08],

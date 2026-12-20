@@ -54,7 +54,7 @@
     <a href="../#case" data-i18n="nav.case">Кейси</a>
     <a href="../#now" data-i18n="nav.now">Зараз</a>
     <a href="../signal/" data-i18n="nav.signal">Сигнал</a>
-    <a href="../#contact" data-i18n="nav.contact">Контакти</a>
+    <a href="../contact/" data-i18n="nav.contact">Контакти</a>
   </nav>
   <div class="header-tools">
     <a class="btn btn-primary btn-sm hdr-cta" href="./" data-magnetic><span data-i18n="hdr.cta">Портфоліо</span></a>
@@ -64,6 +64,7 @@
 
 <main id="main">
   <section class="case-cover" id="top">
+    <span class="cover-cue" aria-hidden="true" data-i18n="cover.cue">гортай</span>
     <div class="cover-media" data-cover><picture><source srcset="../assets/img/turbo-terminal/cover-480.webp 480w, ../assets/img/turbo-terminal/cover-800.webp 800w, ../assets/img/turbo-terminal/cover-1200.webp 1200w, ../assets/img/turbo-terminal/cover.webp 1600w" sizes="100vw" type="image/webp"><img src="../assets/img/turbo-terminal/cover.jpg" srcset="../assets/img/turbo-terminal/cover-480.jpg 480w, ../assets/img/turbo-terminal/cover-800.jpg 800w, ../assets/img/turbo-terminal/cover-1200.jpg 1200w, ../assets/img/turbo-terminal/cover.jpg 1600w" sizes="100vw" alt="Турбо Термінал: кіоск охоронця на митному терміналі" fetchpriority="high" width="1600" height="900"></picture></div>
     <div class="cover-shade" aria-hidden="true"></div>
     <div class="wrap cover-inner">
@@ -138,6 +139,7 @@
       <ul class="sm-stack" aria-label="Стек">
         <li>Claude Code</li><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>Tailwind</li><li>Go</li><li>Docker</li><li>Vitest</li><li>Playwright</li><li>Telegram Bot API</li>
       </ul>
+      <a class="sec-badge" href="../#security"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="sec.badge">Захист даних: шифрування, ролі, журнал дій →</span></a>
       <div class="sm-links">
         <a class="btn btn-primary" href="../assets/docs/turbo-terminal-case-oleksandr-bentsa.pdf" target="_blank" rel="noopener" data-magnetic><span data-i18n="sm.pdf">Повний кейс, PDF</span></a>
       </div>
@@ -239,7 +241,9 @@
 
 <script src="../assets/vendor/gsap.min.js" defer></script>
 <script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../assets/vendor/lenis.min.js" defer></script>
 <script src="../assets/i18n.js?v=dev" defer></script>
 <script src="../assets/script.js?v=dev" defer></script>
+<script src="../assets/cases.js?v=dev" defer></script>
 </body>
 </html>
