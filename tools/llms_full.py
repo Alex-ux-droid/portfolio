@@ -4,6 +4,7 @@ import re, pathlib
 from html.parser import HTMLParser
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = [('Головна', 'index.html', ''), ('Про мене', 'about/index.html', 'about/'),
+         ('Кейс: Капусточка', 'cases/kapustochka.html', 'cases/kapustochka'),
          ('Кейс: ЖК Aqua Vita', 'cases/aqua-vita.html', 'cases/aqua-vita'),
          ('Кейс: Турбо Термінал', 'cases/turbo-terminal.html', 'cases/turbo-terminal'),
          ('Кейс: Дільниця 10.6', 'cases/dilnytsia.html', 'cases/dilnytsia'),

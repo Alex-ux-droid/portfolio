@@ -61,6 +61,16 @@
     <image:image><image:loc>https://alexbentsa.com/assets/img/dilnytsia/cover.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://alexbentsa.com/cases/kapustochka</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://alexbentsa.com/cases/kapustochka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexbentsa.com/cases/kapustochka?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexbentsa.com/cases/kapustochka"/>
+    <image:image><image:loc>https://alexbentsa.com/assets/img/kapustochka/cover.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://alexbentsa.com/cases/smirnovich</loc>
     <lastmod>2026-10-25</lastmod>
     <changefreq>monthly</changefreq>
