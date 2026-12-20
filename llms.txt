@@ -21,6 +21,7 @@
 
 - [Головна](https://alexbentsa.com/): маніфест, як працює, кейси, над чим працює, роботи, контакти
 - [Про мене](https://alexbentsa.com/about/): біографія, шлях 2021–2026, FAQ
+- [Контакти](https://alexbentsa.com/contact/): Telegram, email, соцмережі, форма «Обговорити задачу»
 - [Кейси](https://alexbentsa.com/cases/): усі шість кейсів
 - [Кейс: Капусточка](https://alexbentsa.com/cases/kapustochka): iOS-застосунок, що рахує їжу всієї сім'ї; ШІ з фото, голосу, штрихкоду
 - [Кейс: ЖК Aqua Vita](https://alexbentsa.com/cases/aqua-vita): CRM з телефонією і ШІ-розбором дзвінків за 3 дні, сайт з 3D-турами квартир, відео
