@@ -66,9 +66,9 @@
   $$('.sm-hero').forEach((h) => {
     const d = h.querySelector('.sm-desktop');
     const m = h.querySelector('.sm-mobile, .tt-kiosk');
-    gsap.from(d, { y: 60, rotateX: 8, transformPerspective: 1400, autoAlpha: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%', once: true } });
+    gsap.from(d, { y: 36, autoAlpha: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 92%', once: true } });
     if (m) {
-      gsap.from(m, { x: 80, y: 40, autoAlpha: 0, duration: 1.4, delay: .25, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%', once: true } });
+      gsap.from(m, { y: 36, autoAlpha: 0, duration: 1.1, delay: .15, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 92%', once: true } });
       gsap.to(m, { yPercent: -14, ease: 'none', scrollTrigger: { trigger: h, start: 'top bottom', end: 'bottom top', scrub: .6 } });
     }
     gsap.to(d, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: h, start: 'top bottom', end: 'bottom top', scrub: .6 } });
@@ -76,7 +76,7 @@
 
   /* картинки кейсу: легкий наїзд камери при появі */
   $$('.sm-grid figure img, .vids .vid-box').forEach((el) => {
-    gsap.from(el, { scale: 1.08, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true }, clearProps: 'transform' });
+    gsap.from(el, { autoAlpha: 0, duration: .9, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true }, clearProps: 'transform' });
   });
 
   /* обкладинки карток: паралакс всередині кадру */
@@ -98,17 +98,6 @@
     el.textContent = m[1] + fmt(0, sp) + m[3];
     gsap.to(o, { v: target, duration: 1.8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true },
       onUpdate: () => (el.textContent = m[1] + fmt(Math.round(o.v), sp) + m[3]), onComplete: () => (el.textContent = txt) });
-  });
-
-  /* картки: легкий 3D-нахил за мишкою */
-  if (fine) $$('.case-card').forEach((c) => {
-    const rx = gsap.quickTo(c, 'rotationX', { duration: .6, ease }), ry = gsap.quickTo(c, 'rotationY', { duration: .6, ease });
-    gsap.set(c, { transformPerspective: 1600 });
-    c.addEventListener('pointermove', (e) => {
-      const r = c.getBoundingClientRect();
-      ry(((e.clientX - r.left) / r.width - .5) * 4); rx(-((e.clientY - r.top) / r.height - .5) * 4);
-    });
-    c.addEventListener('pointerleave', () => { rx(0); ry(0); });
   });
 
   addEventListener('load', () => ScrollTrigger.refresh());
@@ -236,5 +225,5 @@
   if (!tiles.length || !window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.from('.ct-hero .eyebrow, .ct-hero .lead, .ct-hero .ct-status', { y: 20, autoAlpha: 0, duration: .9, stagger: .1, ease: 'power3.out', delay: .3 });
   gsap.from('[data-words] .wi', { yPercent: 110, duration: 1.1, stagger: .06, ease: 'power4.out', delay: .15 });
-  gsap.from(tiles, { y: 40, autoAlpha: 0, scale: .96, duration: 1, stagger: .08, ease: 'expo.out', delay: .5, clearProps: 'transform' });
+  gsap.from(tiles, { y: 24, autoAlpha: 0, duration: .9, stagger: .07, ease: 'power3.out', delay: .4, clearProps: 'transform' });
 })();

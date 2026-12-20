@@ -1439,7 +1439,7 @@ html.lenis, html.lenis body { height: auto; }
 .sm-hero .sm-mobile::before { content: ""; position: absolute; right: -3px; top: 22%; width: 3px; height: 12%; border-radius: 0 3px 3px 0; background: #1c252c; }
 .sm-hero .tt-kiosk { position: absolute; right: 0; bottom: -8%; width: 32%; z-index: 2; border: 1px solid rgba(var(--a-rgb),.3); box-shadow: 0 60px 90px -40px rgba(0,0,0,.95), 0 0 70px -20px rgba(var(--a-rgb),.4); animation: levitate 8s ease-in-out infinite -2s; }
 .sm-hero .dl-dark { width: 46%; bottom: -16%; }
-@keyframes levitate { 0%, 100% { translate: 0 0; rotate: -1.6deg; } 50% { translate: 0 -16px; rotate: .8deg; } }
+@keyframes levitate { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
 .sm-hero .sm-desktop { transform-origin: 30% 50%; }
 @media (max-width: 860px) {
   .sm-hero { padding-bottom: 18%; margin-bottom: 64px; }
@@ -1480,7 +1480,7 @@ html.lenis, html.lenis body { height: auto; }
 .sm-grid figure:hover img { transform: scale(1.04); }
 
 /* --- Картки кейсів --- */
-.case-card { position: relative; isolation: isolate; transform-style: preserve-3d; }
+.case-card { position: relative; isolation: isolate; }
 .case-card::before { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .4s;
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--a-rgb),.14), transparent 60%); }
 .case-card:hover::before { opacity: 1; }
