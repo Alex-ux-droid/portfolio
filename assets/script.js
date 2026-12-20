@@ -17,6 +17,8 @@
   const ukCache = new Map();
   nodes.forEach((el) => ukCache.set(el, el.innerHTML));
   metaNodes.forEach((el) => ukCache.set(el, el.getAttribute('content')));
+  const phNodes = [...document.querySelectorAll('[data-i18n-ph]')];
+  phNodes.forEach((el) => ukCache.set(el, el.getAttribute('placeholder')));
   let splitHero = null; // set later
 
   /* ---------- Marquee: безшовна петля на будь-якій ширині ---------- */
@@ -42,6 +44,7 @@
       if (!d) el.innerHTML = ukCache.get(el);
       else if (d[key] != null) el.innerHTML = d[key];
     });
+    phNodes.forEach((el) => { const v = d && d[el.dataset.i18nPh]; el.setAttribute('placeholder', v != null ? v : ukCache.get(el)); });
     metaNodes.forEach((el) => {
       const key = el.dataset.i18nContent;
       el.setAttribute('content', d && d[key] != null ? d[key] : ukCache.get(el));
