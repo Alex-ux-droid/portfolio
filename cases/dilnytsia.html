@@ -7,7 +7,7 @@
   <meta name="description" content="Telegram-бот і вебпанель замість паперового журналу станції техогляду вантажівок: документ розпізнається з файлу, облік зводиться щовечора, місячний звіт збирається сам.">
   <meta name="author" content="Олександр Бенца (Oleksandr Bentsa)">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#EAE0D1">
+  <meta name="theme-color" content="#07090C">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="canonical" href="https://alexbentsa.com/cases/dilnytsia">
@@ -31,8 +31,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Unbounded:wght@200..400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Unbounded:wght@200..400&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@300;400;500;600;700&family=Neucha&family=Unbounded:wght@200..400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@300;400;500;600;700&family=Neucha&family=Unbounded:wght@200..400&display=swap" rel="stylesheet"></noscript>
   <link rel="preload" as="image" imagesrcset="../assets/img/dilnytsia/cover-480.webp 480w, ../assets/img/dilnytsia/cover-800.webp 800w, ../assets/img/dilnytsia/cover-1200.webp 1200w, ../assets/img/dilnytsia/cover.webp 1600w" imagesizes="100vw" type="image/webp">
   <link rel="stylesheet" href="../assets/styles.css?v=dev">
 
@@ -51,12 +51,9 @@
   </a>
   <nav class="site-nav" aria-label="Розділи"><span class="nav-ind" aria-hidden="true"></span>
     <a href="../about/" data-i18n="nav.about">Про мене</a>
-    <a href="../#think" data-i18n="nav.think">Маніфест</a>
-    <a href="../#work" data-i18n="nav.work">Як працюю</a>
     <a href="../#case" data-i18n="nav.case">Кейси</a>
     <a href="../#now" data-i18n="nav.now">Зараз</a>
     <a href="../signal/" data-i18n="nav.signal">Сигнал</a>
-    <a href="../#works" data-i18n="nav.works">Роботи</a>
     <a href="../#contact" data-i18n="nav.contact">Контакти</a>
   </nav>
   <div class="header-tools">
@@ -79,12 +76,12 @@
   <section class="section case-hero">
     <div class="wrap">
     <div class="sm-lead">
-      <p class="case-intro" data-i18n="dl.intro">Станція проходить техогляд вантажівок. Облік вели в зошиті, місяць зводили вручну, а документи переписували з файлів очима. Тепер документ розпізнається сам, облік зводиться щовечора, а місячний звіт збирається без жодної ручної цифри. Telegram-бот і вебпанель на одній базі.</p>
+      <p class="case-intro" data-i18n="dl.intro">Станція техогляду вантажівок. Облік у зошиті, місяць зводили вручну, документи переписували очима. Тепер документ розпізнається сам, облік зводиться щовечора, місячний звіт збирається без жодної ручної цифри.</p>
       <ul class="sm-facts">
-        <li><strong>2 → 0</strong><span data-i18n="dl.f1">днів на місячний звіт: збирається сам, та сама цифра щоразу</span></li>
-        <li><strong>сек.</strong><span data-i18n="dl.f2">з файлу в базу замість набору номера, VIN і дат руками</span></li>
-        <li><strong>щовечора</strong><span data-i18n="dl.f3">облік зводиться; розбіжність видно того ж дня, не в кінці місяця</span></li>
-        <li><strong>4</strong><span data-i18n="dl.f4">місяці в роботі щодня, один розробник + ШІ</span></li>
+        <li><strong>2 → 0</strong><span data-i18n="dl.f1">днів на місячний звіт</span></li>
+        <li><strong>сек.</strong><span data-i18n="dl.f2">з файлу в базу, без ручного набору</span></li>
+        <li><strong>щовечора</strong><span data-i18n="dl.f3">облік зводиться, розбіжність видно того ж дня</span></li>
+        <li><strong>4</strong><span data-i18n="dl.f4">місяці в роботі щодня</span></li>
       </ul>
     </div>
 
@@ -94,47 +91,41 @@
     </figure>
 
     <div class="sm-cols">
-      <div><span class="sm-k" data-i18n="sm.c1k">Задача</span><h2 data-i18n="dl.c1h">Число переносили руками</h2><p data-i18n="dl.c1p">Протокол техогляду приходить файлом .docx, сертифікат у .pdf. Номер, VIN, марку й дати набирали руками в зошит, помилка в одному символі спливала через місяці. Підсумок місяця зводили калькулятором два дні, тому й не зводили. Кому пора на наступний техогляд і що закінчується на складі, трималось у голові одного чоловіка і зникало разом з його відпусткою.</p></div>
-      <div><span class="sm-k" data-i18n="sm.c2k">Рішення</span><h2 data-i18n="dl.c2h">Два входи, одна база</h2><p data-i18n="dl.c2p">Біля авто з телефоном кинув файл у Telegram-бот, і дані вже в базі. За комп'ютером зручніше в панелі на 22 сторінки. Правила лежать в одному місці, тому результат однаковий. Повторний файл не створює дубля, а сам файл не зберігається: беремо дані й видаляємо.</p></div>
-      <div><span class="sm-k" data-i18n="sm.c3k">Результат</span><h2 data-i18n="dl.c3h">Та сама цифра щоразу</h2><p data-i18n="dl.c3p">Документ із файлу в базу за секунди. Облік зводиться щовечора, розбіжність видно того ж дня, а не в кінці місяця. Місячний звіт збирається сам. Нагадування клієнтам списком, а не в пам'яті. Документи фірмам з наскрізною нумерацією й контролем дірок.</p></div>
+      <div><span class="sm-k" data-i18n="sm.c1k">Задача</span><h2 data-i18n="dl.c1h">Число переносили руками</h2><p data-i18n="dl.c1p">Номер, VIN і дати з протоколів набирали руками. Помилка в одному символі спливала через місяці. Місяць зводили калькулятором два дні, тому й не зводили.</p></div>
+      <div><span class="sm-k" data-i18n="sm.c2k">Рішення</span><h2 data-i18n="dl.c2h">Два входи, одна база</h2><p data-i18n="dl.c2p">Біля авто кинув файл у Telegram-бот, і дані в базі. За комп’ютером вебпанель. Правила в одному місці, результат однаковий.</p></div>
+      <div><span class="sm-k" data-i18n="sm.c3k">Результат</span><h2 data-i18n="dl.c3h">Та сама цифра щоразу</h2><p data-i18n="dl.c3p">Документ у базі за секунди. Облік щовечора. Місячний звіт збирається сам. Нагадування клієнтам списком, а не в пам’яті.</p></div>
     </div>
 
     <blockquote class="tt-story">
       <span class="sm-k" data-i18n="dl.sk">Правило, за яким це все тримається</span>
-      <p data-i18n="dl.story">Якщо число десь показується, має бути місце, де видно, з чого воно склалось. Якщо правило десь діє, має бути тест, який ламається, коли правило приберуть. Тому кожен з 1 964 тестів спершу ламали навмисно й дивились, чи він провалиться: тест, який проходить завжди, гірший за відсутній.</p>
+      <p data-i18n="dl.story">Якщо число десь показується, має бути видно, з чого воно склалось. Якщо правило діє, має бути тест, який ламається, коли правило приберуть. Кожен з 1 964 тестів спершу навмисно ламали.</p>
     </blockquote>
 
-    <h2 class="sub-head" data-i18n="dl.sub0">Головне, заради чого все робилось: документ із файлу в базу</h2>
+    <h2 class="sub-head" data-i18n="dl.sub0">Документ із файлу в базу</h2>
     <div class="case-grid">
-      <article class="case-block"><h3 data-i18n="dl.d1h">З протоколу .docx</h3><p data-i18n="dl.d1p">Номер протоколу, держномер, VIN, марка й модель, категорія, дата огляду і дата наступного. Перетягнув файл, і за кілька секунд відкривається картка авто.</p></article>
-      <article class="case-block"><h3 data-i18n="dl.d2h">Із сертифіката .pdf</h3><p data-i18n="dl.d2p">Номер бланка, VIN, марка, модель, категорія, власник і його код, дата видачі. Повторний файл знаходить наявний запис за номером документа й оновлює його.</p></article>
-      <article class="case-block"><h3 data-i18n="dl.d3h">Чому розбір окремо від файлу</h3><p data-i18n="dl.d3p">Читання файлу й розбір тексту — різні функції. Тому розбір перевіряється на записаній розкладці трьох бланків без самих PDF, і зміна форми не ламає його мовчки.</p></article>
+      <article class="case-block"><h3 data-i18n="dl.d1h">З протоколу .docx</h3><p data-i18n="dl.d1p">Номер, держномер, VIN, марка, категорія, дати. Перетягнув файл, і за секунди відкривається картка авто.</p></article>
+      <article class="case-block"><h3 data-i18n="dl.d2h">Із сертифіката .pdf</h3><p data-i18n="dl.d2p">Бланк, VIN, власник, дата видачі. Повторний файл оновлює запис, а не створює дубль.</p></article>
     </div>
 
     <h2 class="sub-head" data-i18n="dl.sub">Рішення, яких не видно</h2>
     <div class="case-grid">
-      <article class="case-block"><h3 data-i18n="dl.i1h">Запис каже, чим він є, а не як називається</h3><p data-i18n="dl.i1p">Однакові на вигляд записи можуть означати різні речі, і від цього залежить підсумок. Тому вид операції окреме поле, а не здогад за назвою. Старі записи рахуються як раніше, тому введення видів не переписало жодного закритого місяця.</p></article>
-      <article class="case-block"><h3 data-i18n="dl.i2h">Розбір документів переживає зміну бланка</h3><p data-i18n="dl.i2p">У жовтні орган сертифікації змінив форму, і парсер почав мовчки втрачати марку й дату. Тепер розбір відокремлений від читання PDF і перевіряється на записаній розкладці трьох бланків без самих файлів.</p></article>
-      <article class="case-block"><h3 data-i18n="dl.i3h">Одне питання, одне число</h3><p data-i18n="dl.i3p">Той самий підсумок показують чотири екрани. Усі беруть його з однієї функції, і тест звіряє їх попарно, щоб вони не розійшлись після наступної правки.</p></article>
-      <article class="case-block"><h3 data-i18n="dl.i4h">Нічого не зникає тихо</h3><p data-i18n="dl.i4p">Довідник не можна видалити, тільки в архів, інакше старі записи посилатимуться в порожнечу. Закритий день заморожений знімком: якщо його змінили, програма скаже сама. Перед кожною зміною даних робиться копія бази.</p></article>
-      <article class="case-block"><h3 data-i18n="dl.i5h">Перевірка даних, а не лише коду</h3><p data-i18n="dl.i5p">Окремий скрипт шукає те, чого тести не бачать: порожні поля, дірки в нумерації документів, дублікати довідників, незаповнені статуси. До кожної знахідки сказано, що з нею робити.</p></article>
-      <article class="case-block"><h3 data-i18n="dl.i6h">Telegram-бот і вхід без пароля</h3><p data-i18n="dl.i6p">Кинув .docx або .pdf у чат, і дані в базі. Щоденні записи просто з телефона. Вхід у панель кодом у Telegram. Довгий звіт ріжеться по рядках, бо месенджер відхиляє повідомлення понад 4096 символів. Кнопка незворотної дії блокується після першого натискання.</p><div class="brands"><img class="brand" src="../assets/logos/telegram.svg" alt="Telegram" title="Telegram" width="20" height="20" loading="lazy"></div></article>
+      <article class="case-block"><h3 data-i18n="dl.i1h">Запис каже, чим він є, а не як називається</h3><p data-i18n="dl.i1p">Вид операції окреме поле, а не здогад за назвою. Старі місяці рахуються як раніше.</p></article>
+      <article class="case-block"><h3 data-i18n="dl.i3h">Одне питання, одне число</h3><p data-i18n="dl.i3p">Той самий підсумок на чотирьох екранах береться з однієї функції. Тест стежить, щоб вони не розійшлись.</p></article>
+      <article class="case-block"><h3 data-i18n="dl.i4h">Нічого не зникає тихо</h3><p data-i18n="dl.i4p">Довідник не видаляється, тільки в архів. Закритий день заморожений. Перед кожною зміною копія бази.</p></article>
+      <article class="case-block"><h3 data-i18n="dl.i5h">Перевірка даних, а не лише коду</h3><p data-i18n="dl.i5p">Окремий скрипт шукає те, чого не бачать тести: порожні поля, дірки в нумерації, дублікати.</p></article>
+      <article class="case-block"><h3 data-i18n="dl.i6h">Telegram-бот і вхід без пароля</h3><p data-i18n="dl.i6p">Файл у чат, і дані в базі. Вхід у панель кодом у Telegram.</p><div class="brands"><img class="brand" src="../assets/logos/telegram.svg" alt="Telegram" title="Telegram" width="20" height="20" loading="lazy"></div></article>
     </div>
 
-    <h2 class="sub-head" data-i18n="dl.sub2">Як це зроблено</h2>
+    <h2 class="sub-head" data-i18n="dl.sub2">Як зроблено</h2>
     <div class="tt-how">
       <ul class="sm-facts tt-nums">
         <li><strong>37 208</strong><span data-i18n="dl.n1">рядків коду</span></li>
         <li><strong>7 289</strong><span data-i18n="dl.n2">рядків тестів</span></li>
-        <li><strong>159</strong><span data-i18n="dl.n3">комітів, у кожному «чому», а не «що»</span></li>
-        <li><strong>26</strong><span data-i18n="dl.n4">таблиць, 219 функцій доступу до даних</span></li>
         <li><strong>22</strong><span data-i18n="dl.n5">сторінки вебпанелі</span></li>
-        <li><strong>2</strong><span data-i18n="dl.n6">служби на одній базі: бот і панель</span></li>
       </ul>
       <div class="tt-how-text">
-        <p data-i18n="dl.h1">Жодна з проблем станції не вимагала складної математики. Усі вони виникали там, де число доводилось переносити руками. Тому система робить одне: прибирає ручне перенесення скрізь, де воно було.</p>
-        <p data-i18n="dl.h2">Python, FastAPI, SQLite у режимі WAL, python-telegram-bot, ReportLab і PyMuPDF для документів. VPS, дві служби systemd, Caddy з автоматичним HTTPS, оновлення однією командою, щоденна копія бази з ротацією. Темна тема не інверсія світлої: кольори описані токенами і перевірені на контраст і три види дальтонізму окремо для кожної теми.</p>
-        <p class="tt-quote" data-i18n="dl.h3">Кожен коміт пояснює, яка проблема його спричинила, а не що змінилось. Через півроку саме це питання виникає першим, а відповіді в коді не лишається.</p>
+        <p data-i18n="dl.h1">Жодна проблема станції не вимагала складної математики. Усі виникали там, де число переносили руками. Тому система робить одне: прибирає ручне перенесення скрізь.</p>
+        <p data-i18n="dl.h2">Python, FastAPI, SQLite, Telegram-бот, генерація PDF. Сервер, автоматичний HTTPS, щоденна копія бази.</p>
       </div>
     </div>
 
@@ -215,17 +206,14 @@
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">ОБ</span><span class="brand-name" data-i18n="brand">Олександр Бенца</span></a>
-      <p data-i18n="footer.tagline">Переношу бізнеси в майбутнє. Системи, які працюють без того, хто їх зробив.</p>
+      <p data-i18n="footer.tagline">Переношу бізнеси в майбутнє. Системи, що бачать усе і працюють без автора.</p>
     </div>
     <nav class="footer-nav" aria-label="Розділи">
       <span class="footer-h" data-i18n="footer.sections">Розділи</span>
       <a href="../about/" data-i18n="nav.about">Про мене</a>
-      <a href="../#think" data-i18n="nav.think">Маніфест</a>
-      <a href="../#work" data-i18n="nav.work">Як працюю</a>
       <a href="../#case" data-i18n="nav.case">Кейси</a>
       <a href="../#now" data-i18n="nav.now">Зараз</a>
       <a href="../signal/" data-i18n="nav.signal">Сигнал</a>
-      <a href="../#works" data-i18n="nav.works">Роботи</a>
     </nav>
     <div class="footer-contact">
       <span class="footer-h" data-i18n="footer.contact">Зв'язок</span>

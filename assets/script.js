@@ -345,8 +345,14 @@
   let heroPlayed = false;
   splitHero = () => {
     if (!h1 || reduce) return;
-    const words = h1.textContent.trim().split(' ');
-    h1.innerHTML = words.map((w) => `<span class="w"><span class="wi">${w}</span></span>`).join(' ');
+    // ділимо на слова, але зберігаємо <em> (червоне виділення)
+    const parts = [];
+    h1.childNodes.forEach((n) => {
+      const add = (w, glue) => (glue && parts.length ? (parts[parts.length - 1] += w) : parts.push(w));
+      if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach((w, i, a) => { if (w.trim()) add(w, i === 0 && !/^\s/.test(n.textContent)); });
+      else add(n.outerHTML, false);
+    });
+    h1.innerHTML = parts.map((w) => `<span class="w"><span class="wi">${w}</span></span>`).join(' ');
     if (heroPlayed && window.gsap) gsap.from('[data-words] .wi', { yPercent: 110, duration: .9, stagger: .04, ease: 'power4.out' });
   };
   setLang(startLang);
@@ -512,4 +518,17 @@
   if (hasHero) gsap.to('[data-photo]', { y: 80, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } });
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
+})();
+
+/* Таймкод камери в герої: живий годинник запису */
+(() => {
+  const tc = document.querySelector('[data-tc]');
+  if (!tc || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const t0 = performance.now(), p = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const ms = performance.now() - t0, s = Math.floor(ms / 1000);
+    tc.textContent = `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}:${p(Math.floor(ms / 40) % 25)}`;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 })();
