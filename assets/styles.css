@@ -1355,3 +1355,22 @@ input:focus, textarea:focus { border-color: var(--accent); outline: none; box-sh
 .kp-h { font-size: clamp(1.4rem, 2.4vw, 2rem); margin: 0 0 16px; }
 @media (max-width: 1000px) { .kp-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .kp-grid { grid-template-columns: 1fr; } }
+
+/* Пошта в картці контактів в один рядок */
+.contact-main { grid-template-columns: 1.3fr 1fr; }
+.c-val { white-space: nowrap; overflow-wrap: normal; font-size: clamp(.95rem, 1.25vw, 1.2rem); }
+@media (max-width: 600px) { .contact-main { grid-template-columns: 1fr; } }
+
+/* Логотип «Приціл» (20.12.2026): ОБ у кутовій рамці камери + червона крапка REC */
+.brand-mark {
+  width: 38px; height: 38px; border: 0; border-radius: 0; box-shadow: none;
+  color: var(--ink); font-family: var(--display); font-weight: 400; font-size: 12.5px; letter-spacing: .03em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M2 11V2h9M29 2h9v9M38 29v9h-9M11 38H2v-9' stroke='%235CE1E6' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 6px rgba(var(--a-rgb),.35));
+}
+.brand-mark::before { content: none; }
+.brand-mark::after, .band .brand-mark::after, .site-footer .brand-mark::after {
+  inset: auto; top: 4px; right: 4px; width: 6px; height: 6px; border: 0; border-radius: 50%;
+  background: var(--red); box-shadow: 0 0 6px var(--red); transform: none; transition: none;
+}
+.brand:hover .brand-mark::after { transform: none; }
