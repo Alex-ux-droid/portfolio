@@ -17,5 +17,6 @@ window.LAB = {
     { uk: "Smirnovich", en: "Smirnovich", status: "case", href: "../cases/smirnovich", uk_p: "Сайт-галерея з продажем картин. Три дні від ідеї до запуску.", en_p: "A gallery website selling paintings. Three days from idea to launch." },
     { uk: "Health Time", en: "Health Time", status: "case", href: "../cases/health-time", uk_p: "Бізнес-система дистриб'ютора з нуля за 12 місяців.", en_p: "A distributor's business system from zero in 12 months." },
     { uk: "ЖК «Aqua Vita» · БК «Новий Львів»", en: "Aqua Vita · Novyi Lviv developer", status: "case", href: "../cases/aqua-vita", uk_p: "CRM «Оселя» з телефонією і ШІ за 3 дні, бренд, сайт з 3D-турами квартир. Робота триває.", en_p: "The Oselia CRM with telephony and AI in 3 days, a brand, a website with 3D apartment tours. Work continues." },
+    { uk: "Капусточка", en: "Kapustochka", status: "case", href: "../cases/kapustochka", uk_p: "iOS-застосунок, що рахує їжу всієї сім'ї. Грудень 2026, тест у TestFlight.", en_p: "An iOS app that tracks the whole family's food. December 2026, testing in TestFlight." },
   ]
 };

@@ -1350,3 +1350,8 @@ input:focus, textarea:focus { border-color: var(--accent); outline: none; box-sh
   .face-lock b { font-size: 8.5px; letter-spacing: .06em; left: 50%; translate: -50% 0; }
 }
 @media (max-width: 860px) { .a-meta { letter-spacing: .06em; } }
+
+/* Кейс «Капусточка»: сітка можливостей 3×3 */
+.kp-h { font-size: clamp(1.4rem, 2.4vw, 2rem); margin: 0 0 16px; }
+@media (max-width: 1000px) { .kp-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .kp-grid { grid-template-columns: 1fr; } }
