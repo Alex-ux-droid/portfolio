@@ -3,6 +3,8 @@
   "name": "portfolio",
   "main": "worker.js",
   "compatibility_date": "2026-10-01",
+  // Прев'ю гілок у Cloudflare (npx wrangler preview): блок може бути порожнім
+  "previews": {},
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
