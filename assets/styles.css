@@ -1355,3 +1355,8 @@ input:focus, textarea:focus { border-color: var(--accent); outline: none; box-sh
 .kp-h { font-size: clamp(1.4rem, 2.4vw, 2rem); margin: 0 0 16px; }
 @media (max-width: 1000px) { .kp-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .kp-grid { grid-template-columns: 1fr; } }
+
+/* Пошта в картці контактів в один рядок */
+.contact-main { grid-template-columns: 1.3fr 1fr; }
+.c-val { white-space: nowrap; overflow-wrap: normal; font-size: clamp(.95rem, 1.25vw, 1.2rem); }
+@media (max-width: 600px) { .contact-main { grid-template-columns: 1fr; } }
