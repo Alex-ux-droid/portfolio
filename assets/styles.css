@@ -1662,3 +1662,4 @@ main { overflow-x: clip; }
 .core-m .cr-g text { font-size: 18px; letter-spacing: .06em; transform: translateY(2px); }
 .core-m .cr-old text { font-size: 22px; }
 .core-m .cr-k2 { font-size: 13px; }
+.cc-cover.cc-real img { filter: none; } .cc-cover.cc-real picture::after { opacity: .35; }
