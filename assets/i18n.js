@@ -68,7 +68,7 @@ window.I18N = {
     "kp.i7k": "Nearby", "kp.i7h": "Cafés with calories", "kp.i7p": "It sees where you are and shows the menu of a place nearby with calories. A restaurant dish logs like a home one.",
     "kp.i8k": "Health", "kp.i8h": "Vitamins and blood tests", "kp.i8p": "Add a supplement by barcode, tap “Taken” right in the notification. Blood tests read from a photo or PDF.",
     "kp.i9k": "Privacy", "kp.i9h": "Encrypted on the phone", "kp.i9p": "Family records are encrypted on the device, our server can't read them. The calorie target adapts to your real weight.",
-    "kp.st1": "Widget", "kp.v2": "2.4 s", "kp.v3": "1 tap", "kp.v4": "23.8K",
+    "kp.st1": "Widget", "kp.g1": "Family calorie tracker: the whole family on one screen", "kp.g2": "One pot, a portion for everyone with calories", "kp.g3": "Said it, logged it: by voice in 1 tap", "kp.g4": "Snap it, and AI counts calories, protein, fat, carbs", "kp.g5": "1,443 recipes and a 35-day dietitian plan", "kp.g6": "One shopping list for the family, receipts by QR", "kp.v2": "2.4 s", "kp.v3": "1 tap", "kp.v4": "23.8K",
     "cases.kp.type": "iOS family nutrition app", "cases.kp.h": "Kapustochka",
     "cases.kp.p": "A food tracker for the whole family. Cook borscht, tap once, and everyone gets their portion logged. AI counts from a photo, voice or barcode.",
     "cases.kp.s1": "dishes with recipes", "cases.kp.s2": "to log by voice", "cases.kp.s3": "for a frequent dish",
