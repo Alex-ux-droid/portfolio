@@ -189,7 +189,7 @@
 
   /* ---------- Hero: сітка-горизонт реагує на курсор ---------- */
   const heroTilt = document.querySelector('[data-hero-tilt]');
-  if (heroTilt && finePointer && !reduce) {
+  if (heroTilt && finePointer && !reduce && heroTilt.querySelector('.hero-horizon, .hz-plane')) {
     const hz = heroTilt.querySelector('.hero-horizon'), plane = heroTilt.querySelector('.hz-plane');
     heroTilt.addEventListener('pointermove', (e) => {
       const r = heroTilt.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
@@ -532,10 +532,20 @@
   const tc = document.querySelector('[data-tc]');
   if (!tc || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const t0 = performance.now(), p = n => String(n).padStart(2, '0');
+  const node = tc.firstChild || tc.appendChild(document.createTextNode(''));
+  const hero = tc.closest('.hero') || document.querySelector('.hero');
+  let on = true, timer = 0;
+  /* 12 оновлень на секунду замість кожного кадру: оку не видно, а процесор вільний */
   const tick = () => {
     const ms = performance.now() - t0, s = Math.floor(ms / 1000);
-    tc.textContent = `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}:${p(Math.floor(ms / 40) % 25)}`;
-    requestAnimationFrame(tick);
+    node.data = `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}:${p(Math.floor(ms / 40) % 25)}`;
   };
-  requestAnimationFrame(tick);
+  const start = () => { if (!timer) timer = setInterval(tick, 83); };
+  const stop = () => { clearInterval(timer); timer = 0; };
+  start();
+  /* герой поза екраном або вкладка схована: таймкод і CSS-анімації стоять */
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; hero.classList.toggle('is-off', !on); on && !document.hidden ? start() : stop(); }).observe(hero);
+  }
+  document.addEventListener('visibilitychange', () => { document.hidden || !on ? stop() : start(); });
 })();

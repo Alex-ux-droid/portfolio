@@ -1663,3 +1663,28 @@ main { overflow-x: clip; }
 .core-m .cr-old text { font-size: 22px; }
 .core-m .cr-k2 { font-size: 13px; }
 .cc-cover.cc-real img { filter: none; } .cc-cover.cc-real picture::after { opacity: .35; }
+
+/* ---------- ПРОДУКТИВНІСТЬ ГЕРОЯ (21.12.2026) ----------
+   Лаг давали постійні перемальовки: підлога анімувала background-position під drop-shadow і маскою
+   (повний repaint великого шару щокадру), зерно з mix-blend-mode на весь екран, blur шапки над рухомим героєм.
+   Тепер рух тільки transform/opacity на власних шарах GPU, а поза екраном анімації стоять. */
+.hud-grid::before {
+  bottom: -40%; height: 92%;
+  animation: floor2 6s linear infinite; will-change: transform;
+}
+@keyframes floor2 {
+  from { transform: perspective(520px) rotateX(66deg) translate3d(0,0,0); }
+  to   { transform: perspective(520px) rotateX(66deg) translate3d(0,90px,0); }
+}
+.hud-ring { will-change: transform; }
+.hud-ring circle, .hud-ring path, .hud-ring .ticks line { vector-effect: none; }
+.face-lock { will-change: transform, opacity; }
+.hero-photo picture { transform: translateZ(0); }
+body::after { mix-blend-mode: normal; opacity: .06; }
+.site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(7,9,12,.92); }
+.hero-facts li { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.hero.is-off *, .hero.is-off *::before, .hero.is-off *::after,
+.hero.is-off .hud-grid::before { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .hud-grid::before { animation: none; } }
+.cam-hud { contain: strict; }
+.cam-hud .tc { font-variant-numeric: tabular-nums; }
