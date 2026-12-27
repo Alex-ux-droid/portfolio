@@ -7,7 +7,6 @@ window.I18N = {
     "frames.a2": "Every entry and exit on record.",
     "frames.a1": "The whole client history in one place.",
     "think.strip": "Since 2021, e-commerce. Since 2025, systems for companies. AI writes the code by my rules. The decisions, the architecture and the responsibility for the money are mine.",
-    "frames.credit": "Frames:",
     "frames.4": "No client gets lost.",
     "frames.3": "Every lead is tracked.",
     "frames.2": "Every call is on record.",

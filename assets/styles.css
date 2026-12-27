@@ -1328,17 +1328,28 @@ input, textarea { background: #0A1015; color: var(--ink); border-color: var(--li
 input:focus, textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(var(--a-rgb),.15); }
 .vid-play { border-color: rgba(var(--a-rgb),.4); }
 
-/* ---------- Кадри: стіна моніторів з підписами від руки ---------- */
+/* ---------- Що видно в системі: власні SVG-схеми з підписами від руки ---------- */
 .frames-sec { padding: clamp(48px, 7vw, 110px) 0; background: #040608; border-block: 1px solid var(--line); overflow: hidden; }
 .frames { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 1.4vw, 20px); }
 .frames.frames-3 { grid-template-columns: repeat(3, 1fr); }
 .frame { margin: 0; border: 1px solid rgba(var(--a-rgb),.18); border-radius: var(--r); overflow: hidden; background: #000; }
-.frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .6s; filter: contrast(1.05); }
-.frame:hover img { transform: scale(1.04); }
+.frame { background: radial-gradient(90% 70% at 50% 58%, rgba(var(--a-rgb),.13), transparent 70%), #050A0D; }
+.fs { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
+.fs .o { fill: rgba(var(--a-rgb),.04); stroke: rgba(var(--a-rgb),.32); stroke-width: 1.2; }
+.fs .o.n { fill: rgba(var(--red-rgb),.07); stroke: rgba(var(--red-rgb),.6); }
+.fs .s { fill: none; stroke: rgba(var(--a-rgb),.65); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.fs .s.k { stroke: var(--accent); stroke-width: 2.4; }
+.fs .s.hot { stroke: var(--red); }
+.fs .t { fill: none; stroke: rgba(var(--a-rgb),.2); stroke-width: 1; }
+.fs .a { fill: var(--accent); }
+.fs .m { fill: rgba(var(--a-rgb),.28); }
+.fs .d { fill: rgba(220,232,236,.5); }
+.fs .r { fill: var(--red); }
+.fs .bg { fill: #050A0D; }
+.fs .rec { animation: rec 1.6s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .fs .rec { animation: none; } }
 .frame figcaption { position: absolute; left: 0; right: 0; top: 0; z-index: 2; padding: 18px 22px 26px; font: 400 18px/1.2 var(--hand); text-transform: uppercase; letter-spacing: .04em; color: #F2F6F7; background: linear-gradient(180deg, rgba(0,0,0,.75), transparent); }
 .frame .f-tc { position: absolute; z-index: 2; left: 14px; bottom: 12px; font: 500 10px/1 var(--mono); letter-spacing: .16em; color: var(--accent-2); text-shadow: 0 0 6px #000; }
-.frames-credit { margin-top: 14px; font: 500 11px/1.4 var(--mono); letter-spacing: .08em; color: var(--ink-3); }
-.frames-credit a { color: var(--ink-2); }
 @media (max-width: 860px) {
   .frames, .frames.frames-3 { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
   .frames::-webkit-scrollbar { display: none; }
@@ -1387,7 +1398,7 @@ input:focus, textarea:focus { border-color: var(--accent); outline: none; box-sh
 /* Аудит 20.12.2026: читабельність. Скан-лінії слабші, дрібні підписи більші, видимий фокус */
 body::before { background: repeating-linear-gradient(0deg, rgba(0,0,0,.08) 0 1px, transparent 1px 3px), radial-gradient(130% 100% at 50% 50%, transparent 60%, rgba(0,0,0,.5) 100%); }
 .hero-facts li > span, .sm-facts span, .c-hint, .modal-note, .cc-stats span { font-size: 14px; color: var(--ink-2); }
-.cc-meta, .sm-k, .frames-credit, .sm-stack li { font-size: 12.5px; }
+.cc-meta, .sm-k, .sm-stack li { font-size: 12.5px; }
 .site-nav a { font-size: 15px; }
 .btn, .btn-pill { min-height: 44px; }
 :where(a, button, input, textarea, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
